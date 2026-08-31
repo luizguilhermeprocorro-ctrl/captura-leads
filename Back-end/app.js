@@ -61,6 +61,12 @@ function validateLead(name, phone, message) {
     }
 }
 
+app.get('/health', (req, res) => {
+    res.status(200).json({
+        status: 'ok'
+    })
+})
+
 app.post('/leads', (req, res) => {
 
     try {
