@@ -3,7 +3,8 @@ const cors = require('cors')
 const app = express()
 const allowedOrigins = [
     'http://127.0.0.1:5500',
-    'http://localhost:5500'
+    'http://localhost:5500',
+    'https://captura-leads-frontend.onrender.com'
 ]
 require('dotenv').config()
 app.use(express.json())
@@ -11,6 +12,12 @@ app.use(express.json())
 app.use(cors({
     origin: allowedOrigins
 }))
+
+app.get('/health', (req, res) => {
+    res.status(200).json({
+        status: 'ok'
+    })
+})
 
 function validateLead(name, phone, message) {
 
@@ -60,12 +67,6 @@ function validateLead(name, phone, message) {
         valido: true
     }
 }
-
-app.get('/health', (req, res) => {
-    res.status(200).json({
-        status: 'ok'
-    })
-})
 
 app.post('/leads', (req, res) => {
 

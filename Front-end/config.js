@@ -1,4 +1,4 @@
 const config = {
-    apiUrl: 'http://localhost:3000',
+    apiUrl: 'https://captura-leads.onrender.com',
     whatsapp: '5512992031884'
 }
